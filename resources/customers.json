@@ -1,0 +1,10 @@
+[
+  { "customer": "Juan Pérez",        "type": "regular", "amount": 750.00 },
+  { "customer": "María González",    "type": "regular", "amount": 2500.00 },
+  { "customer": "Carlos Rodríguez",  "type": "regular", "amount": 8000.00 },
+  { "customer": "Ana Martínez",      "type": "premium", "amount": 3200.50 },
+  { "customer": "Luis Fernández",    "type": "premium", "amount": 12000.00 },
+  { "customer": "Sofía Ramírez",     "type": "vip",     "amount": 25000.00 },
+  { "customer": "Pedro Sánchez",     "type": "vip",     "amount": 500.00 },
+  { "customer": "Cliente Inválido",  "type": "oro",     "amount": 1000.00 }
+]

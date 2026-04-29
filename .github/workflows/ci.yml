@@ -1,0 +1,66 @@
+name: CI - Tests Automatizados (TPO2)
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Pytest + reporte HTML
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      # 1) Descarga del código
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      # 2) Instalación de Python
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # 3) Instalación de dependencias
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          echo "Versiones instaladas:"
+          pip list
+
+      # 4) Ejecución de los tests con logs detallados y reporte HTML
+      - name: Ejecutar pytest con reporte HTML
+        run: |
+          mkdir -p reports
+          pytest -v --tb=short \
+                 --html=reports/test-report.html --self-contained-html \
+                 --junitxml=reports/junit.xml | tee reports/test-output.log
+
+      # 5) Mostrar el resumen del log en la consola del pipeline
+      - name: Mostrar resumen de tests
+        if: always()
+        run: |
+          echo "==================== RESUMEN DE EJECUCIÓN ===================="
+          tail -n 25 reports/test-output.log || true
+          echo "============================================================="
+
+      # 6) Subir el artefacto del reporte HTML
+      - name: Publicar reporte HTML como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-html-report
+          path: |
+            reports/test-report.html
+            reports/junit.xml
+            reports/test-output.log
+          retention-days: 14

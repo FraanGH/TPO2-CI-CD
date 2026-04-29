@@ -1,0 +1,26 @@
+# Bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Reportes / artefactos
+reports/
+htmlcov/
+.coverage
+.pytest_cache/
+
+# IDEs
+.idea/
+*.swp
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
